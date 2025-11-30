@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Contact Form</h1>
+
+<div class="contact-box">
+    <p><strong>Selected Product:</strong> <span id="productName"></span></p>
+
+    <!-- EMAIL FORM -->
+    <form action="https://formsubmit.co/f652dc518fc8d0a99ef760a0ea9878a8" method="POST">
+        <input type="hidden" name="Product" id="hiddenProduct">
+
+        <label>Your Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Your Phone:</label>
+        <input type="text" name="phone" required>
+
+        <label>Message:</label>
+        <textarea name="message" required></textarea>
+
+        <button type="submit" class="btn">Send by Email</button>
+    </form>
+
+    <hr>
+
+    <!-- WHATSAPP BUTTON -->
+    <a id="whatsappBtn" class="btn" style="background:#25D366;">Send by WhatsApp</a>
+</div>
+
+<script>
+    // read product name from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const product = urlParams.get("product");
+
+    // display product name
+    document.getElementById("productName").textContent = product;
+    document.getElementById("hiddenProduct").value = product;
+
+    // WHEN USER CLICKS WHATSAPP BUTTON
+    document.getElementById("whatsappBtn").addEventListener("click", function() {
+
+        // Read form inputs
+        const name = document.querySelector('input[name="name"]').value;
+        const phone = document.querySelector('input[name="phone"]').value;
+        const message = document.querySelector('textarea[name="message"]').value;
+
+        // Create WhatsApp message with the data
+        const finalMessage =
+            "Hello, I'm interested in: " + product +
+            "\n\nName: " + name +
+            "\nPhone: " + phone +
+            "\nMessage: " + message;
+
+        // Apply message to WhatsApp link
+        this.href =
+          "https://wa.me/212653905966?text=" + encodeURIComponent(finalMessage);
+    });
+</script>
+
+
+</body>
+</html>
